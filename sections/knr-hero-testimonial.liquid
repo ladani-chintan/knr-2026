@@ -1,0 +1,268 @@
+{{ 'knr-hero-testimonial.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'knr-hero-testimonial.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign featured_product = product
+  assign product_form_id = 'KnrHeroProduct-' | append: section.id
+-%}
+
+{%- style -%}
+  .knr-hero-testimonial-{{ section.id }} .knr-hero-testimonial__cover{
+    --hero-text-color: {{ section.settings.text_color | default: '#ffffff' }};
+    min-height: {{ section.settings.section_height }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- if section.settings.overlay_color != blank -%}
+    .knr-hero-testimonial-{{ section.id }} .knr-hero-testimonial__overlay-tint {
+      background-color: {{ section.settings.overlay_color }};
+      opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<section
+  class="knr-hero-testimonial knr-hero-testimonial-{{ section.id }} section-{{ section.id }}-padding"
+  {{ section.shopify_attributes }}
+>
+    <div class="knr-hero-testimonial__cover">
+        <!-- Background image -->
+        <div class="knr-hero-testimonial__bg" aria-hidden="true">
+            {%- if section.settings.image != blank -%}
+            {{
+                section.settings.image
+                | image_url: width: 2000
+                | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                widths: '750, 1000, 1250, 1500, 1750, 2000',
+                sizes: '100vw',
+                class: 'knr-hero-testimonial__bg-img',
+                alt: section.settings.image.alt | default: section.settings.image_alt | default: ''
+            }}
+            {%- else -%}
+            <div class="knr-hero-testimonial__bg-placeholder">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            {%- endif -%}
+            {%- if section.settings.overlay_color != blank -%}
+            <div class="knr-hero-testimonial__overlay-tint"></div>
+            {%- endif -%}
+        </div>
+
+        <!-- Main content -->
+        <div class="knr-hero-testimonial__content">
+
+            <!-- Top-left label + dash -->
+            {%- if section.settings.label != blank -%}
+            <div class="knr-hero-testimonial__label">
+                <p class="knr-hero-testimonial__label-text">{{ section.settings.label }}</p>
+                <span class="knr-hero-testimonial__label-dash" aria-hidden="true"></span>
+            </div>
+            {%- endif -%}
+
+            <!-- Quote + author -->
+            <div class="knr-hero-testimonial__quote-area">
+            {%- if section.settings.quote != blank -%}
+                <blockquote class="knr-hero-testimonial__quote">
+                {{ section.settings.quote }}
+                </blockquote>
+            {%- endif -%}
+
+            {%- if section.settings.author != blank -%}
+                <cite class="knr-hero-testimonial__author">{{ section.settings.author }}</cite>
+            {%- endif -%}
+            </div>
+
+        </div>
+    
+
+  <!-- Product card (desktop only, hidden on mobile via CSS) -->
+  {%- if featured_product != blank -%}
+    <knr-hero-product-card class="knr-hero-testimonial__product-card">
+
+      {%- if featured_product.featured_image != blank -%}
+        <div class="knr-hero-testimonial__product-img-wrap">
+          {{
+            featured_product.featured_image
+            | image_url: width: 200
+            | image_tag:
+              loading: 'lazy',
+              widths: '100, 150, 200',
+              class: 'knr-hero-testimonial__product-img',
+              alt: featured_product.featured_image.alt | default: featured_product.title
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="knr-hero-testimonial__product-info">
+        <p class="knr-hero-testimonial__product-title">{{ featured_product.title }}</p>
+
+        {%- if featured_product.variants.size > 1 -%}
+          <div class="knr-hero-testimonial__variants" role="group" aria-label="Choisir une taille">
+            {%- for variant in featured_product.variants -%}
+              <button
+                type="button"
+                class="knr-hero-testimonial__variant-btn{% if forloop.first %} knr-hero-testimonial__variant-btn--active{% endif %}"
+                data-variant-id="{{ variant.id }}"
+                data-price="{{ variant.price | money }}"
+                {%- unless variant.available %} disabled aria-disabled="true"{% endunless %}
+              >{{ variant.title }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <p class="knr-hero-testimonial__product-price">
+          {{- featured_product.selected_or_first_available_variant.price | money -}}
+        </p>
+      </div>
+
+      {%- form 'product', featured_product, id: product_form_id, class: 'knr-hero-testimonial__product-form' -%}
+        <input
+          type="hidden"
+          name="id"
+          class="knr-hero-testimonial__variant-input"
+          value="{{ featured_product.selected_or_first_available_variant.id }}"
+        >
+        <button
+          type="submit"
+          class="knr-hero-testimonial__add-btn"
+          {%- unless featured_product.available %} disabled{% endunless %}
+        >
+          {{- section.settings.add_to_cart_text -}}
+        </button>
+      {%- endform -%}
+
+    </knr-hero-product-card>
+  {%- endif -%}
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "KNR Hero Testimonial",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "info": "Color tint over the image for text legibility"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Section Height",
+      "options": [
+        { "value": "70svh", "label": "70%" },
+        { "value": "80svh", "label": "80%" },
+        { "value": "100svh", "label": "Full screen" }
+      ],
+      "default": "100svh"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label (top-left)",
+      "default": "Notre engagement pour une beauté régénérée"
+    },
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "Quote / Heading",
+      "default": "<p>Fusionnant l’huile de rosier muscat, le rétinol végétal et l’extrait de cactus, notre sérum pénètre en profondeur pour stimuler le renouvellement cellulaire, atténuer les rides et redonner à la peau son éclat et sa fermeté naturels.</p>"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Author / Attribution",
+      "default": "Sophie M."
+    },
+    {
+      "type": "header",
+      "content": "Product Card"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to Cart Button",
+      "default": "Ajouter au panier"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Hero Testimonial"
+    }
+  ]
+}
+{% endschema %}

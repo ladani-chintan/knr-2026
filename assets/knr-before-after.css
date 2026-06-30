@@ -1,0 +1,299 @@
+/* ==========================================================================
+   KNR Before & After — section-knr-before-after.css
+   Draggable before/after image comparison + testimonial carousel
+   ========================================================================== */
+
+/* ---- Outer wrapper ---- */
+.knr-before-after {
+  background-color: var(--color-background);
+}
+
+.knr-before-after__full-width {
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-before-after__full-width {
+    padding-inline: 40px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .knr-before-after {
+    padding-bottom: 40px !important;
+  }
+}
+
+/* ==========================================================================
+   Section header (heading + subtext)
+   ========================================================================== */
+
+.knr-before-after__section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.knr-before-after__section-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading--family, inherit);
+  font-weight: var(--font-body--weight, 400);
+  font-style: var(--font-heading--style, normal);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--color-foreground);
+  letter-spacing: -4%;
+}
+
+.knr-before-after__section-subtext {
+  margin: 0 auto;
+  max-width: 60ch;
+  font-size: var(--font-size--sm, 0.875rem);
+  line-height: 22px;
+  color: var(--color-foreground);
+}
+
+
+/* ==========================================================================
+   Slides — show/hide
+   ========================================================================== */
+
+.knr-before-after__slide {
+  display: none;
+}
+
+.knr-before-after__slide--active {
+  display: block;
+}
+
+
+/* ==========================================================================
+   Before / After comparison viewer
+   ========================================================================== */
+
+.knr-before-after__viewer {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/1; /* overridden per-instance by scoped <style> */
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  margin-bottom: 2.5rem;
+}
+
+/* Both images fill the viewer */
+.knr-before-after__after-img,
+.knr-before-after__before-img,
+.knr-before-after__img-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none; /* prevent native image drag */
+}
+
+/* Before: sits on top, clipped from the right — updated by JS */
+.knr-before-after__before-img {
+  clip-path: inset(0 50% 0 0);
+  z-index: 1;
+}
+
+.knr-before-after__after-img {
+  z-index: 0;
+}
+
+/* Placeholder when no image is set */
+.knr-before-after__img-placeholder {
+  background-color: rgb(var(--color-foreground-rgb, 0 0 0) / 0.07);
+  z-index: 0;
+}
+
+.knr-before-after__img-placeholder--before {
+  z-index: 1;
+  clip-path: inset(0 50% 0 0);
+  background-color: rgb(var(--color-foreground-rgb, 0 0 0) / 0.15);
+}
+
+
+/* ---- Labels: BEFORE / AFTER ---- */
+
+.knr-before-after__label {
+  position: absolute;
+  top: 1.5rem;
+  z-index: 3;
+  font-size: var(--font-size--sm, 0.875rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  pointer-events: none;
+}
+
+.knr-before-after__label--before {
+  left: 1.5rem;
+}
+
+.knr-before-after__label--after {
+  right: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+    .knr-before-after__label { 
+        top: 2.5rem;
+    }
+    .knr-before-after__label--before {
+        left: 2.5rem;
+    }
+    .knr-before-after__label--after {
+        right: 2.5rem;
+    }
+    .knr-before-after__viewer {
+        margin-bottom: 5rem;
+    }
+}
+
+/* ---- Divider line + handle ---- */
+
+.knr-before-after__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%; /* updated by JS */
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.knr-before-after__handle {
+  pointer-events: all;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: none;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  transition: transform var(--animation-speed, 0.125s) ease;
+}
+
+.knr-before-after__handle:hover {
+  transform: scale(1.1);
+}
+
+.knr-before-after__bar {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background-color: var(--color-foreground, #1c1c1c);
+  border-radius: 1px;
+}
+
+
+/* ==========================================================================
+   Testimonial content
+   ========================================================================== */
+
+.knr-before-after__testimonial {
+  text-align: center;
+  max-width: 990px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+
+/* ---- Star rating row ---- */
+
+.knr-before-after__rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.knr-before-after__star {
+  font-size: 1rem;
+  color: #d9d0c7; /* empty star */
+  line-height: 1;
+}
+
+.knr-before-after__star--filled {
+  color: #B5A282; /* filled star — warm amber */
+}
+
+.knr-before-after__reviewer {
+  font-size: var(--font-size--3xs, 0.625rem);
+  color: #B5A282;
+  margin-left: 4px;
+}
+
+
+/* ---- Quote ---- */
+
+.knr-before-after__quote {
+  margin: 0;
+}
+
+.knr-before-after__quote p {
+  margin: 0;
+  font-family: var(--font-heading--family, inherit);
+  font-weight: var(--font-body--weight, 400);
+  font-style: var(--font-heading--style, normal);
+  font-size: clamp(1.5rem, 2.75vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -4%;
+  color: var(--color-foreground);
+}
+
+
+/* ==========================================================================
+   Navigation arrows
+   ========================================================================== */
+
+.knr-before-after__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.knr-before-after__nav-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-foreground);
+  border-radius: 50%;
+  transition: opacity var(--animation-speed, 0.125s) ease;
+}
+
+.knr-before-after__nav-btn:hover {
+  opacity: 0.6;
+}
+
+.knr-before-after__nav-btn:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.knr-before-after__nav-btn[disabled] {
+  opacity: 0.25;
+  cursor: default;
+}

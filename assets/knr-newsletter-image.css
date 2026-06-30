@@ -1,0 +1,225 @@
+/* ==========================================================================
+   KNR Newsletter Image — section-knr-newsletter-image.css
+   Two-column: image (left/right) + heading, email form, disclaimer
+   ========================================================================== */
+
+/* ---- Outer wrapper ---- */
+.knr-newsletter-image {
+  background-color: var(--color-background);
+}
+
+.knr-newsletter-image__full-width {
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-newsletter-image__full-width {
+    padding-inline: 40px;
+  }
+}
+
+
+/* ==========================================================================
+   Two-column layout grid
+   ========================================================================== */
+
+.knr-newsletter-image__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+}
+
+/* Desktop: two equal columns */
+@media screen and (min-width: 750px) {
+  .knr-newsletter-image__layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch; /* image column stretches to content height */
+  }
+
+  /* Reverse: image on the right */
+  .knr-newsletter-image__layout--reverse .knr-newsletter-image__image-col {
+    order: 2;
+  }
+
+  .knr-newsletter-image__layout--reverse .knr-newsletter-image__content-col {
+    order: 1;
+  }
+}
+
+@media (max-width: 749px) {
+  .knr-newsletter-image__layout {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   Image column
+   ========================================================================== */
+
+.knr-newsletter-image__image-col {
+  position: relative;
+  overflow: hidden;
+  /* On mobile keep a sensible aspect ratio instead of full-height */
+}
+
+@media screen and (min-width: 750px) {
+  .knr-newsletter-image__image-col {
+    aspect-ratio: unset; /* let height follow content column */
+    min-height: 400px;
+  }
+}
+
+.knr-newsletter-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 4 / 3;
+}
+
+/* Placeholder SVG when no image is set */
+.knr-newsletter-image__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(var(--color-foreground-rgb, 0 0 0) / 0.04);
+}
+
+.knr-newsletter-image__placeholder .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  fill: rgb(var(--color-foreground-rgb, 0 0 0) / 0.1);
+}
+
+
+/* ==========================================================================
+   Content column
+   ========================================================================== */
+
+.knr-newsletter-image__content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-newsletter-image__content-col {
+    padding: 3rem 2.5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .knr-newsletter-image__content-col {
+    padding: 4rem 4rem;
+  }
+}
+
+
+/* ==========================================================================
+   Heading
+   ========================================================================== */
+
+.knr-newsletter-image__heading {
+  margin: 0 0 2.5rem;
+}
+
+/* Override richtext default paragraph margin */
+.knr-newsletter-image__heading p {
+  margin: 0;
+  font-family: var(--font-heading--family, inherit);
+  font-weight: var(--font-body--weight, 400);
+  font-style: var(--font-heading--style, normal);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--color-foreground);
+  letter-spacing: -4%;
+}
+
+
+/* ==========================================================================
+   Newsletter form
+   ========================================================================== */
+
+.knr-newsletter-image__form {
+  margin-bottom: 1rem;
+}
+
+/* Input + button share a single outer border — unified row */
+.knr-newsletter-image__form-row {
+  display: flex;
+  border: 1px solid var(--color-foreground);
+}
+
+.knr-newsletter-image__input {
+  flex: 1 1 auto;
+  min-width: 0; /* prevent overflow in flex */
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: var(--font-size--2xs, 0.875rem);
+  padding: 0.75rem 1rem;
+  appearance: none;
+}
+
+.knr-newsletter-image__input::placeholder {
+  color: var(--color-foreground);
+}
+
+.knr-newsletter-image__input:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: -2px;
+}
+
+.knr-newsletter-image__submit {
+  flex-shrink: 0;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  border: none;
+  padding: 1rem 3.25rem;
+  font-family: inherit;
+  font-size: var(--font-size--xs, 0.875rem);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--animation-speed, 0.125s) ease;
+}
+
+.knr-newsletter-image__submit:hover {
+  opacity: 0.85;
+}
+
+.knr-newsletter-image__submit:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* Success & error states */
+.knr-newsletter-image__success {
+  font-size: var(--font-size--xs, 0.875rem);
+  color: var(--color-success, #006400);
+  margin: 0;
+}
+
+.knr-newsletter-image__error {
+  font-size: var(--font-size--xs, 0.8125rem);
+  color: var(--color-error, #8B0000);
+  margin: 0.5rem 0 0;
+}
+
+
+/* ==========================================================================
+   Disclaimer text
+   ========================================================================== */
+
+.knr-newsletter-image__disclaimer {
+  margin: 0;
+  font-size: var(--font-size--3xs, 0.8125rem);
+  color: var(--color-foreground);
+  line-height: 1.5;
+}

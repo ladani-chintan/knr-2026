@@ -1,0 +1,173 @@
+/* ==========================================================================
+   KNR FAQ — section-knr-faq.css
+   Accordion with smooth CSS grid height animation
+   ========================================================================== */
+
+/* ---- Outer wrapper ---- */
+.knr-faq {
+  background-color: var(--color-background);
+}
+
+.knr-faq__full-width {
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-faq__full-width {
+    padding-inline: 40px;
+  }
+}
+
+.knr-faq_content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 749px) {
+    .knr-faq {
+        padding-top: 40px !important;
+        padding-bottom: 80px !important;
+    }
+}
+
+/* ==========================================================================
+   Heading
+   ========================================================================== */
+
+.knr-faq__heading {
+  margin: 0 0 2.5rem;
+  text-align: center;
+  font-family: var(--font-heading--family, inherit);
+  font-weight: var(--font-body--weight, 400);
+  font-style: var(--font-heading--style, normal);
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -4%;
+  color: var(--color-foreground);
+}
+
+@media screen and (min-width: 750px) {
+  .knr-faq__heading {
+    margin-bottom: 5rem;
+  }
+}
+
+
+/* ==========================================================================
+   FAQ list
+   ========================================================================== */
+
+.knr-faq__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.24);
+}
+
+.knr-faq__item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+}
+
+
+/* ==========================================================================
+   Trigger button (question row)
+   ========================================================================== */
+
+.knr-faq__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-foreground);
+  transition: opacity var(--animation-speed, 0.125s) ease;
+}
+
+.knr-faq__trigger:hover {
+  opacity: 0.7;
+}
+
+.knr-faq__trigger:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.knr-faq__item--open .knr-faq__trigger {
+    padding-bottom: 1rem;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-faq__trigger {
+    padding: 1.25rem 0;
+  }
+}
+
+.knr-faq__question {
+  font-size: clamp(1.5rem, 2vw, 1.5rem);
+  font-family: inherit;
+  line-height: 1.33;
+  color: var(--color-foreground);
+}
+
+
+/* ---- Chevron ---- */
+
+.knr-faq__chevron {
+  flex-shrink: 0;
+  color: var(--color-foreground);
+  transition: transform 0.3s var(--ease-out-cubic, ease);
+}
+
+.knr-faq__item--open .knr-faq__chevron {
+  transform: rotate(180deg);
+}
+
+
+/* ==========================================================================
+   Panel (answer) — CSS grid smooth height animation
+   ========================================================================== */
+
+.knr-faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-out-cubic, ease);
+  overflow: hidden;
+}
+
+.knr-faq__item--open .knr-faq__panel {
+  grid-template-rows: 1fr;
+}
+
+/* Inner div must have min-height: 0 for the 0fr to collapse correctly */
+.knr-faq__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.knr-faq__answer {
+  padding-bottom: 1.25rem;
+  font-size: var(--font-size--sm, 0.875rem);
+  line-height: 1.5714;
+  color: var(--color-foreground);
+}
+
+/* Collapse richtext paragraph margins */
+.knr-faq__answer p {
+  margin: 0 0 0.5em;
+}
+
+.knr-faq__answer p:last-child {
+  margin-bottom: 0;
+}
+
+.knr-faq__answer ul,
+.knr-faq__answer ol {
+  padding-inline-start: 1.25rem;
+  margin: 0 0 0.5em;
+}

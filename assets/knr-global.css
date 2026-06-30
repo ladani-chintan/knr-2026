@@ -1,0 +1,81 @@
+body {
+    letter-spacing: -2%;
+}
+
+.knr-breadcrumb a, .knr-breadcrumb span {
+    font-size: 10px;
+    line-height: 14px;
+    color: #B5A282;
+    font-weight: normal;
+}
+
+.header-actions__action:not(.account-button) .svg-wrapper {
+    max-width: 30px;
+}
+
+.header-section .header-actions__action:not(.account-button) svg {
+    width: 16px;
+    height: 16px;
+    mask: unset;
+    -webkit-mask: unset;
+}
+
+.header-actions__cart-icon .cart-bubble__text {
+    font-size: 8px;
+    line-height: 8px;
+}
+
+/* review app css */
+#seal-review-widget #vstar-reviews .tt-head-title {
+    width: 100%;
+    text-align: center;
+    font-size: 32px;
+    letter-spacing: -4%;
+    line-height: 40px;
+    font-weight: 400;
+}
+
+#seal-review-widget #vstar-reviews #reviews-head {
+    padding-top: 0;
+}
+
+#seal-review-widget #vstar-reviews:not(.page-width,.wrapper,.site-wrapper) {
+    max-width: 760px;
+}
+
+#seal-review-widget .trustoo-widget #reviews-body .user-name, 
+#seal-review-widget #vstar-reviews .head-left .big-point, 
+#seal-review-widget #vstar-reviews .head-left .bigPoint {
+    font-weight: normal;
+}
+
+#seal-review-widget .trustoo-widget #reviews-body .tt-review-title {
+    font-weight: 400;
+    font-size: 12px;
+}
+
+#seal-review-widget #reviews-wrapper {
+    padding-bottom: 80px;
+}
+
+@media (max-width: 749px) {
+    #seal-star-rating-widget {
+        justify-content: left !important;
+    }
+    #seal-review-widget #reviews-wrapper {
+        padding-bottom: 24px;
+    }
+    .menu-drawer__menu-item--mainlist {
+        color: #000;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    #seal-star-rating-widget > .product-icon-list {
+        text-align: right;
+    }
+    .product-icon-list .tt-rating-text {
+        width: 100%;
+        float: right;
+    }
+}

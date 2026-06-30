@@ -1,0 +1,220 @@
+{{ 'knr-section-footer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+.section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+
+@media screen and (min-width: 750px) {
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+}
+{%- endstyle -%}
+
+<footer class="knr-footer section-{{ section.id }}-padding">
+  <div class="{% if section.settings.section_width == 'page-width' %}section section--page-width{% else %} full-section{% endif %}">
+    <div class="knr-footer__grid">
+
+      {% for block in section.blocks %}
+        <div class="footer-block" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <h2 class="footer-block__heading inline-richtext">
+              {{ block.settings.heading }}
+            </h2>
+          {% endif %}
+
+          {% case block.type %}
+
+            {% when 'link_list' %}
+              {% if block.settings.menu != blank %}
+                <ul class="footer-block__details-content list-unstyled">
+                  {% for link in block.settings.menu.links %}
+                    <li>
+                      <a
+                        href="{{ link.url }}"
+                        class="link link--text list-menu__item list-menu__item--link"
+                      >
+                        {{ link.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+            {% when 'about' %}
+              <div class="knr-footer__about-content rte">
+                {{ block.settings.text }}
+
+                {% if block.settings.image != blank %}
+                  <div class="knr-footer__badge" style="max-width: {{ block.settings.image_width }}px;">
+                    {{
+                      block.settings.image
+                      | image_url: width: block.settings.image.width
+                      | image_tag: loading: 'lazy'
+                    }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.badge_text != blank %}
+                  <p class="knr-footer__badge-text">{{ block.settings.badge_text }}</p>
+                {% endif %}
+
+                {% if block.settings.link != blank %}
+                  <a href="{{ block.settings.link }}" class="knr-footer__certificate-link">
+                    {{ block.settings.link_text }}
+                  </a>
+                {% endif %}
+              </div>
+          {% endcase %}
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</footer>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.innerWidth >= 750) return; // mobile only
+
+  const headings = document.querySelectorAll('.footer-block__heading');
+
+  headings.forEach(function (heading) {
+    const content = heading.parentElement.querySelector('.footer-block__details-content');
+
+    if (!content) return; // skip non-link_list blocks
+
+    content.style.overflow = 'hidden';
+    content.style.maxHeight = '0';
+    content.style.transition = 'max-height 0.3s ease';
+
+    heading.style.cursor = 'pointer';
+
+    heading.addEventListener('click', function () {
+      if (content.style.maxHeight === '0px' || content.style.maxHeight === '0') {
+        content.style.maxHeight = content.scrollHeight + 'px';
+      } else {
+        content.style.maxHeight = '0';
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "KNR Footer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "about",
+      "name": "About Column",
+      "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "label": "Heading"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Badge Image"
+        },
+        {
+            "type": "range",
+            "id": "image_width",
+            "min": 20,
+            "max": 300,
+            "step": 5,
+            "unit": "px",
+            "label": "Badge Max Width",
+            "default": 45
+        },
+        {
+            "type": "text",
+            "id": "badge_text",
+            "label": "Badge Text"
+        },
+        {
+            "type": "url",
+            "id": "link",
+            "label": "Certificate Link"
+        },
+        {
+            "type": "text",
+            "id": "link_text",
+            "label": "Link Text",
+            "default": "Voir le certificat"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Footer"
+    }
+  ]
+}
+{% endschema %}

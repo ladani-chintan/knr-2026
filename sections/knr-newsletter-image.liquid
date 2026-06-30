@@ -1,0 +1,244 @@
+{{ 'knr-newsletter-image.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- if section.settings.background_color != blank -%}
+    .knr-newsletter-image-{{ section.id }} {
+      background-color: {{ section.settings.background_color }};
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div
+  class="knr-newsletter-image knr-newsletter-image-{{ section.id }} section-{{ section.id }}-padding"
+  {{ section.shopify_attributes }}
+>
+  <div
+    class="
+      {%- if section.settings.section_width == 'page-width' -%}
+        section section--page-width
+      {%- else -%}
+        knr-newsletter-image__full-width
+      {%- endif -%}
+    "
+  >
+    <div class="knr-newsletter-image__layout{% if section.settings.image_position == 'right' %} knr-newsletter-image__layout--reverse{% endif %}">
+
+      <!-- Image column -->
+      <div class="knr-newsletter-image__image-col">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '400, 600, 800, 1000, 1200, 1400',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'knr-newsletter-image__img',
+              alt: section.settings.image.alt | default: section.settings.image_alt | default: ''
+          }}
+        {%- else -%}
+          <div class="knr-newsletter-image__placeholder">
+            {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Content column -->
+      <div class="knr-newsletter-image__content-col">
+
+        {%- if section.settings.heading != blank -%}
+          <div class="knr-newsletter-image__heading rte">
+            {{ section.settings.heading }}
+          </div>
+        {%- endif -%}
+
+        <!-- Newsletter form -->
+        {%- assign newsletter_form_id = 'KnrNewsletter-' | append: section.id -%}
+        {%- form 'customer',
+          id: newsletter_form_id,
+          class: 'knr-newsletter-image__form'
+        -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          {%- if form.posted_successfully? -%}
+            <p class="knr-newsletter-image__success" role="status">
+              {{- section.settings.success_message -}}
+            </p>
+          {%- else -%}
+            <div class="knr-newsletter-image__form-row">
+              <label
+                for="KnrNewsletterEmail-{{ section.id }}"
+                class="visually-hidden"
+              >
+                {{- section.settings.email_placeholder -}}
+              </label>
+              <input
+                id="KnrNewsletterEmail-{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="knr-newsletter-image__input"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.email_placeholder }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+              >
+              <button
+                type="submit"
+                class="knr-newsletter-image__submit"
+              >
+                {{- section.settings.button_label -}}
+              </button>
+            </div>
+
+            {%- if form.errors -%}
+              <p class="knr-newsletter-image__error" role="alert">
+                {{ form.errors.translated_fields['email'] | capitalize }}
+                {{ form.errors.messages['email'] }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if section.settings.disclaimer != blank -%}
+          <p class="knr-newsletter-image__disclaimer">
+            {{- section.settings.disclaimer -}}
+          </p>
+        {%- endif -%}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "KNR Newsletter Image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>L'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Form"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "S'inscrire"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Merci pour votre inscription !"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer Text",
+      "default": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "options": [
+        { "value": "left",  "label": "Left"  },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "full-width", "label": "Full Width" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Newsletter Image"
+    }
+  ]
+}
+{% endschema %}

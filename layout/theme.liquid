@@ -31,6 +31,11 @@
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
 
+    {{ 'knr-global.css' | asset_url | stylesheet_tag }}
+    {% if template.name == 'product' and template.suffix == 'knr-product' %}
+      {{ 'knr-product.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
     {% endif %}
@@ -38,7 +43,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}{% if template.name == 'product' %} template-{{ template.suffix | handle }}{% endif %}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}

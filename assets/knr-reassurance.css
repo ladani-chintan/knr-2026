@@ -1,0 +1,167 @@
+/* ==========================================================================
+   KNR Réassurance — section-knr-reassurance.css
+   Desktop: 4-column grid  |  Tablet: 2-column grid  |  Mobile: scroll-snap slider
+   ========================================================================== */
+
+/* ---- Section wrapper ---- */
+.knr-reassurance {
+  background-color: var(--color-background);
+}
+
+/* Full-width inner container */
+.knr-reassurance__full-width {
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-reassurance__full-width {
+    padding-inline: 40px;
+  }
+}
+
+
+/* ==========================================================================
+   Grid — Mobile: single-column scroll-snap slider
+   ========================================================================== */
+
+.knr-reassurance__grid {
+  /* Reset list styles (also handled by .list-unstyled) */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  /* Horizontal scroll snap on mobile */
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar visually while keeping it functional */
+  scrollbar-width: none;
+}
+
+.knr-reassurance__grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each item fills the full scroll-container width → one-at-a-time slider */
+.knr-reassurance__item {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   Grid — Tablet: 2 columns
+   ========================================================================== */
+
+@media screen and (min-width: 750px) {
+  .knr-reassurance__grid {
+    /* Switch from flex-slider to grid */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    /* Disable slider behaviour */
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .knr-reassurance__item {
+    /* Let the grid control sizing */
+    flex: none;
+    min-width: 0;
+  }
+}
+
+
+/* ==========================================================================
+   Grid — Desktop: 4 columns
+   ========================================================================== */
+
+@media screen and (min-width: 990px) {
+  .knr-reassurance__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+
+/* ==========================================================================
+   Item typography
+   ========================================================================== */
+
+/* Heading — small uppercase label */
+.knr-reassurance__heading {
+  font-size: var(--font-size--sm, 0.875rem);;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  /* line-height: 1.4; */
+  margin: 0 0 1.25rem;
+}
+
+/* Description text */
+.knr-reassurance__text {
+  font-size: var(--font-size--2xs, 0.875rem);
+  /* line-height: 1.65; */
+  color: var(--color-foreground);
+}
+
+/* Collapse default paragraph margin from richtext */
+.knr-reassurance__text p {
+  margin: 0;
+}
+
+@media screen and (max-width: 749px) {
+    .knr-reassurance__text br {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Dot pagination (mobile only — dash/line style matching design)
+   ========================================================================== */
+
+.knr-reassurance__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+/* Hidden on tablet and desktop — slider is not active there */
+@media screen and (min-width: 750px) {
+  .knr-reassurance__dots {
+    display: none;
+  }
+}
+
+/* Each dot is a short horizontal dash */
+.knr-reassurance__dot {
+  display: block;
+  width: 1.5rem;   /* dash width */
+  height: 1.5px;  /* dash thickness */
+  padding: 0;
+  border: none;
+  border-radius: 1px;
+  background-color: var(--color-foreground);
+  opacity: 0.25;
+  cursor: pointer;
+  transition: opacity var(--animation-speed, 0.125s) ease;
+  /* Increase tap target without changing visual size */
+  position: relative;
+}
+
+.knr-reassurance__dot::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.knr-reassurance__dot--active {
+  opacity: 1;
+}

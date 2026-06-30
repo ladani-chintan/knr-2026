@@ -1,0 +1,212 @@
+/* ==========================================================================
+   KNR Footer Bottom — section-knr-footer-bottom.css
+   Matches design: large brand name + divider + 3-column utilities bar
+   ========================================================================== */
+
+/* ---- Section wrapper ---- */
+.knr-footer-bottom {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Full-width inner container (mirrors .section--page-width padding pattern) */
+.knr-footer-bottom__full-width {
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-footer-bottom__full-width {
+    padding-inline: 40px;
+  }
+}
+
+
+/* ==========================================================================
+   Brand Name
+   ========================================================================== */
+
+.knr-footer-bottom__brand {
+  padding-bottom: 5rem;
+}
+
+.knr-footer-bottom__brand img {
+  object-fit: contain;
+}
+
+@media (max-width: 749px) {
+  .knr-footer-bottom__brand {
+    padding-bottom: 40px;
+  }
+}
+
+/* ==========================================================================
+   Divider
+   ========================================================================== */
+
+.knr-footer-bottom__divider {
+  border: 0;
+  border-top-style: solid;
+  border-top-color: #DCD5C3;
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   Bottom utility bar
+   ========================================================================== */
+
+.knr-footer-bottom__bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2.50rem;
+  font-size: var(--font-size--2xs, 0.875rem);
+  color: var(--color-foreground);
+}
+
+/* Three-column layout on tablet+ */
+@media screen and (min-width: 750px) {
+  .knr-footer-bottom__bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+/* ==========================================================================
+   Localization (country + language selectors)
+   ========================================================================== */
+
+.knr-footer-bottom__localization-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Mobile: center the localization block */
+.knr-footer-bottom__localization {
+  display: flex;
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) {
+  .knr-footer-bottom__localization {
+    justify-content: flex-start;
+  }
+}
+
+/* Wrapper holds the <select> + caret icon as a unit */
+.knr-footer-bottom__selector-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.knr-footer-bottom__select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  color: var(--color-foreground);
+  font-size: var(--font-size--2xs, 0.875rem);
+  font-family: inherit;
+  cursor: pointer;
+  /* Right padding reserves space for the caret icon */
+  padding: 0 1.1rem 0 0;
+  line-height: 1.5;
+}
+
+.knr-footer-bottom__select option {
+  background-color: var(--color-input-background, #fff);
+  color: var(--color-input-text, #000);
+}
+
+.knr-footer-bottom__select:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Caret icon positioned at the right edge of the selector */
+.knr-footer-bottom__caret {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  color: var(--color-foreground);
+  display: flex;
+  align-items: center;
+}
+
+.knr-footer-bottom__caret svg {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+
+/* ==========================================================================
+   Copyright
+   ========================================================================== */
+
+.knr-footer-bottom__copyright {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.knr-footer-bottom__copyright-text {
+  margin: 0;
+  font-size: var(--font-size--2xs, 0.875rem);
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   Social icons
+   ========================================================================== */
+
+.knr-footer-bottom__social {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Mobile: center social icons row */
+@media screen and (max-width: 749px) {
+  .knr-footer-bottom__social {
+    justify-content: center;
+  }
+}
+
+.knr-footer-bottom__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: color var(--animation-speed, 0.125s) var(--ease-out-cubic, ease);
+  line-height: 0;
+}
+
+.knr-footer-bottom__social-link:hover,
+.knr-footer-bottom__social-link:focus-visible {
+  color: var(--color-foreground-muted);
+}
+
+.knr-footer-bottom__social-link:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.knr-footer-bottom__social-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  display: block;
+}

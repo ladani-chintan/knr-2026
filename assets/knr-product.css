@@ -1,0 +1,137 @@
+/* global fix */
+.template-knr-product main>.shopify-section:first-child .section:not(.disable-section-top-offset).spacing-style {
+    --section-top-offset: calc( (var(--header-height) + var(--header-group-height)) * var(--transparent-header-offset-boolean) );
+}
+
+
+/* Image gallery section */
+
+.hero-product-image {
+    margin-top: calc(var(--header-height) * var(--transparent-header-offset-boolean) * -1);
+    margin-bottom: var(--image-gap);
+    display: none;
+}
+
+.hero-product-image .product-media {
+    /* width: 153%; */
+    width: 100vw;
+}
+
+@media screen and (min-width: 750px) {
+    .media-gallery--large-first-image .product-media-container:first-child {
+        display: none;
+    }
+    main>.shopify-section:first-child .section:not(.disable-section-top-offset) .hero-product-image+.sticky-content {
+        margin-top: 0;
+    }
+    .hero-product-image {
+        display: block;
+    }
+}
+
+@media (max-width: 749px) {
+    .hero-product-image {
+        display: block;
+    }
+
+    .hero-product-image .product-media {
+        width: 100vw;
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .product-media-container--zoomable.product-media-container--image:first-child .product-media__image {
+        object-position: 18% center;
+    }
+
+    .product-information__grid {
+        padding-bottom: 20px;
+    }
+}
+
+/* Product information section */
+
+.template-knr-product .text-block h1 {
+    font-weight: 400;
+    line-height: 32px;
+}
+
+@media screen and (min-width: 750px) {
+    .template-knr-product .section--full-width .product-information__grid:not(.product-information--media-none).product-information--media-left .product-details {
+        padding-inline-end: 40px;
+    }
+}
+
+.price-item--sale {
+    font-size: 1.5rem;
+    line-height: 2rem;
+}
+
+.compare-at-price {
+    color: rgba(0, 0, 0, 0.24);
+}
+
+.unit-price {
+    font-size: var(--font-size--2xs);
+    line-height: 1.7;
+    color: #B5A282;
+}
+
+.variant-option--buttons {
+    gap: var(--gap-xs);
+}
+.variant-option__button-label {
+    min-height: unset;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+.variant-option__button-label:has(:checked) {
+    border-bottom: 1px solid;
+    color: var(--color);
+}
+.variant-option__button-label__pill {
+    background-color: transparent;
+    color: var(--color);
+}
+
+.variant-option__button-label:hover {
+    background-color: transparent;
+}
+
+.variant-option__button-label:has(:checked):hover .variant-option__button-label__pill {
+    background-color: transparent;
+}
+
+.variant-option__button-label:has(:checked):hover {
+    color: var(--color);
+}
+
+.accordion .details .text-block>*{
+    font-size: var(--font-size--2xs, 0.75rem);
+    line-height: 20px;
+}
+
+.accordion .details .details__header {
+    line-height: 20px;
+    font-weight: 400;
+}
+
+@media screen and (min-width: 750px) {
+    .variant-option--equal-width-buttons {
+        grid-template-columns: repeat(auto-fit, minmax(var(--variant-min-width), 0fr));
+    }
+}
+
+@media screen and (max-width: 749px) {
+    .template-knr-product .text-block h1 {
+        font-size: 14px;
+        line-height: 120%;
+        letter-spacing: 0.32px;
+    }
+}

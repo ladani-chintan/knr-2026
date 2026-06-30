@@ -1,0 +1,262 @@
+{%- assign block_settings = block.settings -%}
+
+{%- liquid
+  assign slide_count = 0
+  if block_settings.text_1 != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+  if block_settings.text_2 != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+  if block_settings.text_3 != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+  if block_settings.text_4 != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+-%}
+
+{% if block_settings.text_color != blank %}
+  {% style %}
+    .knr-text-slider-{{ block.id }} {
+      color: {{ block_settings.text_color }};
+    }
+    .knr-text-slider-{{ block.id }} .knr-text-slider__dot {
+      background-color: {{ block_settings.text_color }};
+    }
+  {% endstyle %}
+{% endif %}
+
+<div
+  class="knr-text-slider knr-text-slider-{{ block.id }} spacing-style"
+  style="{% render 'spacing-style', settings: block_settings %}"
+  data-interval="{{ block_settings.interval | times: 1000 }}"
+  {{ block.shopify_attributes }}
+>
+
+  <div class="knr-text-slider__track">
+    {%- if block_settings.text_1 != blank -%}
+      <p class="knr-text-slider__item knr-text-slider__item--active">{{ block_settings.text_1 }}</p>
+    {%- endif -%}
+    {%- if block_settings.text_2 != blank -%}
+      <p class="knr-text-slider__item">{{ block_settings.text_2 }}</p>
+    {%- endif -%}
+    {%- if block_settings.text_3 != blank -%}
+      <p class="knr-text-slider__item">{{ block_settings.text_3 }}</p>
+    {%- endif -%}
+    {%- if block_settings.text_4 != blank -%}
+      <p class="knr-text-slider__item">{{ block_settings.text_4 }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if slide_count > 1 -%}
+    <div class="knr-text-slider__dots" aria-hidden="true">
+      {%- for i in (1..slide_count) -%}
+        <span class="knr-text-slider__dot{% if forloop.first %} knr-text-slider__dot--active{% endif %}"></span>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% stylesheet %}
+  .knr-text-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Stack all slides in the same grid cell — fade between them */
+  .knr-text-slider__track {
+    display: grid;
+    width: 100%;
+  }
+
+  .knr-text-slider__item {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: var(--font-size--3xs, 0.625rem);
+    line-height: var(--font-paragraph--line-height, 1.5);
+    color: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .knr-text-slider__item--active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Dash-style pagination dots */
+  .knr-text-slider__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .knr-text-slider__dot {
+    display: block;
+    width: 1rem;
+    height: 1px;
+    background-color: #DCD5C3;
+    transition: opacity 0.3s ease, width 0.3s ease;
+    cursor: pointer;
+  }
+
+  .knr-text-slider__dot--active {
+    background-color: #000000;
+    width: 1rem;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  function initKnrTextSlider(el) {
+    var items = Array.from(el.querySelectorAll('.knr-text-slider__item'));
+    var dots  = Array.from(el.querySelectorAll('.knr-text-slider__dot'));
+    var interval = parseInt(el.dataset.interval) || 4000;
+    var current = 0;
+
+    if (items.length <= 1) return;
+
+    function goTo(index) {
+      items[current].classList.remove('knr-text-slider__item--active');
+      if (dots[current]) dots[current].classList.remove('knr-text-slider__dot--active');
+      current = index % items.length;
+      items[current].classList.add('knr-text-slider__item--active');
+      if (dots[current]) dots[current].classList.add('knr-text-slider__dot--active');
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        clearInterval(timer);
+        goTo(i);
+        timer = setInterval(function () { goTo(current + 1); }, interval);
+      });
+    });
+
+    var timer = setInterval(function () { goTo(current + 1); }, interval);
+
+    el.addEventListener('mouseenter', function () { clearInterval(timer); });
+    el.addEventListener('mouseleave', function () {
+      timer = setInterval(function () { goTo(current + 1); }, interval);
+    });
+  }
+
+  document.querySelectorAll('.knr-text-slider').forEach(initKnrTextSlider);
+
+  document.addEventListener('shopify:section:load', function (e) {
+    e.target.querySelectorAll('.knr-text-slider').forEach(initKnrTextSlider);
+  });
+
+  document.addEventListener('shopify:block:select', function (e) {
+    var el = e.target.querySelector('.knr-text-slider');
+    if (el) initKnrTextSlider(el);
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "KNR Text Slider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text 1",
+      "default": "En stock, livraison estimée Mercredi 25 février."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text 2"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text 3"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text 4"
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Slide Duration (seconds)",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "placeholder": "Default"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "Left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "Right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Text Slider",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

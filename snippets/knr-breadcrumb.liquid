@@ -1,0 +1,14 @@
+<nav class="knr-breadcrumb">
+  {% if collection %}
+    <a href="{{ collection.url }}">
+      {{ collection.title }}
+    </a>
+  {% elsif product.collections.size > 0 %}
+    <a href="{{ product.collections.first.url }}">
+      {{ product.collections.first.title }}
+    </a>
+  {% endif %}
+
+    <span>/</span>
+    <span>{{ product.title }}</span>
+</nav>

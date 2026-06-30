@@ -1,0 +1,358 @@
+{{ 'knr-section-footer-bottom.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'KnrFooterLocalizationForm-' | append: section.id
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .knr-footer-bottom-{{ section.id }} .knr-footer-bottom__divider {
+    border-top-width: {{ section.settings.divider_thickness }}px;
+  }
+{%- endstyle -%}
+
+<div
+  class="knr-footer-bottom knr-footer-bottom-{{ section.id }} section-{{ section.id }}-padding"
+  {{ section.shopify_attributes }}
+>
+  <div
+    class="
+      {%- if section.settings.section_width == 'page-width' -%}
+        section section--page-width
+      {%- else -%}
+        knr-footer-bottom__full-width
+      {%- endif -%}
+    "
+  >
+
+    {%- if section.settings.brand_logo != blank -%}
+      <div class="knr-footer-bottom__brand">
+        {{
+          section.settings.brand_logo
+          | image_url: width: 1440
+          | image_tag:
+            class: 'knr-footer-bottom__brand-logo',
+            loading: 'lazy',
+            alt: shop.name
+        }}
+      </div>
+    {%- endif -%}
+
+    <hr class="knr-footer-bottom__divider" aria-hidden="true">
+
+    <div class="knr-footer-bottom__bar">
+
+      <!-- Left column: country/currency + language selectors -->
+      <div class="knr-footer-bottom__localization">
+        {%- if section.settings.show_country_selector or section.settings.show_language_selector -%}
+          {%- form 'localization', id: form_id, class: 'knr-footer-bottom__localization-form' -%}
+
+            {%- if section.settings.show_country_selector -%}
+              <div class="knr-footer-bottom__selector-wrapper">
+                <label for="KnrCountry-{{ section.id }}" class="visually-hidden">
+                  Country/Region
+                </label>
+                <select
+                  id="KnrCountry-{{ section.id }}"
+                  name="country_code"
+                  class="knr-footer-bottom__select"
+                  aria-label="Country/Region"
+                  onchange="this.closest('form').submit()"
+                >
+                  {%- for country in localization.available_countries -%}
+                    <option
+                      value="{{ country.iso_code }}"
+                      {%- if country.iso_code == localization.country.iso_code %} selected{%- endif -%}
+                    >
+                      {{- country.name }} ({{ country.currency.symbol }})
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper knr-footer-bottom__caret" aria-hidden="true">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.show_language_selector and localization.available_languages.size > 1 -%}
+              <div class="knr-footer-bottom__selector-wrapper">
+                <label for="KnrLanguage-{{ section.id }}" class="visually-hidden">
+                  Language
+                </label>
+                <select
+                  id="KnrLanguage-{{ section.id }}"
+                  name="language_code"
+                  class="knr-footer-bottom__select"
+                  aria-label="Language"
+                  onchange="this.closest('form').submit()"
+                >
+                  {%- for language in localization.available_languages -%}
+                    <option
+                      value="{{ language.iso_code }}"
+                      lang="{{ language.iso_code }}"
+                      {%- if language.iso_code == localization.language.iso_code %} selected{%- endif -%}
+                    >
+                      {{- language.endonym_name | capitalize -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper knr-footer-bottom__caret" aria-hidden="true">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            {%- endif -%}
+
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+
+      <!-- Center column: copyright text -->
+      <div class="knr-footer-bottom__copyright">
+        {%- if section.settings.copyright_text != blank -%}
+          <p class="knr-footer-bottom__copyright-text">
+            {{- section.settings.copyright_text -}}
+          </p>
+        {%- endif -%}
+      </div>
+
+        <!-- Right column: social media icon links -->
+        <div class="knr-footer-bottom__social" role="list" aria-label="Social media">
+            {%- assign social_platforms = 'facebook,instagram,tiktok,linkedin,twitter,youtube' | split: ',' -%}
+            {%- for platform in social_platforms -%}
+            {%- liquid
+                case platform
+                when 'facebook'
+                    assign show_social = section.settings.show_facebook
+                    assign social_url  = section.settings.facebook_url
+                when 'instagram'
+                    assign show_social = section.settings.show_instagram
+                    assign social_url  = section.settings.instagram_url
+                when 'tiktok'
+                    assign show_social = section.settings.show_tiktok
+                    assign social_url  = section.settings.tiktok_url
+                when 'linkedin'
+                    assign show_social = section.settings.show_linkedin
+                    assign social_url  = section.settings.linkedin_url
+                when 'twitter'
+                    assign show_social = section.settings.show_twitter
+                    assign social_url  = section.settings.twitter_url
+                when 'youtube'
+                    assign show_social = section.settings.show_youtube
+                    assign social_url  = section.settings.youtube_url
+                endcase
+            -%}
+            {%- if show_social and social_url != blank -%}
+                <a
+                href="{{ social_url }}"
+                class="knr-footer-bottom__social-link"
+                aria-label="{{ platform | capitalize }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                role="listitem"
+                >
+                <svg
+                    viewBox="0 0 20 20"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    class="knr-footer-bottom__social-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    {%- render 'icon', icon: platform -%}
+                </svg>
+                </a>
+            {%- endif -%}
+            {%- endfor -%}
+        </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "KNR Footer Bottom",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Brand Logo"
+    },
+    {
+      "type": "header",
+      "content": "Divider"
+    },
+    {
+      "type": "range",
+      "id": "divider_thickness",
+      "label": "Divider Thickness",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Localization"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show Country / Currency Selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show Language Selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© 2026 Maison Célestine. Tous droits réservés."
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facebook",
+      "label": "Show Facebook",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram",
+      "label": "Show Instagram",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tiktok",
+      "label": "Show TikTok",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_linkedin",
+      "label": "Show LinkedIn",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_twitter",
+      "label": "Show X (Twitter)",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X (Twitter) URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_youtube",
+      "label": "Show YouTube",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page Width"
+        },
+        {
+          "value": "full-width",
+          "label": "Full Width"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Footer Bottom"
+    }
+  ]
+}
+{% endschema %}

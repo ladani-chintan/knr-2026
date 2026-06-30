@@ -1,0 +1,226 @@
+{{ 'knr-faq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'knr-faq.js' | asset_url }}" defer></script>
+
+{%- style -%}
+  {%- if section.settings.background_color != blank -%}
+    .knr-faq-{{ section.id }} {
+      background-color: {{ section.settings.background_color }};
+    }
+  {%- endif -%}
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="knr-faq knr-faq-{{ section.id }} section-{{ section.id }}-padding"
+  {{ section.shopify_attributes }}
+>
+  <div
+    class="
+      {%- if section.settings.section_width == 'page-width' -%}
+        section section--page-width
+      {%- else -%}
+        knr-faq__full-width
+      {%- endif -%}
+    "
+  >
+    <div class="knr-faq_content">
+        {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="knr-faq__heading">
+            {{- section.settings.heading -}}
+        </{{ section.settings.heading_tag }}>
+        {%- endif -%}
+
+        <ul class="knr-faq__list list-unstyled">
+        {%- for block in section.blocks -%}
+            {%- assign is_open = block.settings.open_by_default -%}
+            {%- assign panel_id = 'knr-faq-panel-' | append: section.id | append: '-' | append: forloop.index -%}
+
+            <li
+            class="knr-faq__item{% if is_open %} knr-faq__item--open{% endif %}"
+            {{ block.shopify_attributes }}
+            >
+            <button
+                class="knr-faq__trigger"
+                type="button"
+                aria-expanded="{{ is_open }}"
+                aria-controls="{{ panel_id }}"
+            >
+                <span class="knr-faq__question">{{ block.settings.question }}</span>
+                <svg
+                class="knr-faq__chevron"
+                viewBox="0 0 20 20"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                >
+                <polyline points="4,7 10,13 16,7"></polyline>
+                </svg>
+            </button>
+
+            <div
+                class="knr-faq__panel"
+                id="{{ panel_id }}"
+                role="region"
+                aria-labelledby="{{ panel_id }}-btn"
+            >
+                <div class="knr-faq__panel-inner">
+                {%- if block.settings.answer != blank -%}
+                    <div class="knr-faq__answer rte">{{ block.settings.answer }}</div>
+                {%- endif -%}
+                </div>
+            </div>
+            </li>
+
+        {%- endfor -%}
+        </ul>
+    </div>    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "KNR FAQ",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions fréquentes"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "full-width", "label": "Full Width" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Comment utiliser ?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Votre réponse ici.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR FAQ",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "question": "Comment utiliser ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Quand voir les effets ?",
+            "answer": "<p>Les premiers effets sont visibles dès 2 semaines d'utilisation régulière. Une transformation significative est observable après 4 semaines : teint unifié, rides atténuées et peau visiblement plus ferme.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Convient-il à tous ?",
+            "answer": "<p>Ce sérum est formulé pour tous les types de peaux, y compris les peaux sensibles. Testé dermatologiquement, il est sans parfum et sans alcool. En cas de doute, faites un test cutané préalable.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Est-il naturel ?",
+            "answer": "<p>Notre sérum est composé à 97 % d'ingrédients d'origine naturelle. La formule brevetée associe l'huile de rosier muscat, le rétinol végétal et l'extrait de cactus pour des résultats visibles et durables.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Peut-on l'associer ?",
+            "answer": "<p>Oui, ce sérum s'intègre facilement dans votre routine. Appliquez-le après le nettoyage et avant votre crème hydratante. Il se marie parfaitement avec nos autres soins de la gamme Célestine.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
